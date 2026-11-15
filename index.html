@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>NCD Patient Record</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b3d6b"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="NCD Record">
+<style>
+:root{--p:#0b3d6b;--a:#1e8cc8;--bg:#eef3f8}*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:16px/1.4 system-ui,'Noto Sans Oriya',sans-serif;background:var(--bg);color:#16202b;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+#cv{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;background:linear-gradient(#0b3d6b,#1e8cc8 60%,#bfe3f5);overflow:hidden;padding:env(safe-area-inset-top) 0 0}
+#cv .t{text-align:center;color:#fff;padding:3vh 24px 0;z-index:3}#cv img.l{width:72px;height:72px;border-radius:18px}
+#cv h1{margin:10px 0 2px;font-size:28px}#cv p{margin:0;opacity:.9}
+#hb{width:100%;display:block;margin-top:2vh}#hos{display:block;width:100%;max-height:27vh;object-fit:contain;object-position:bottom}#gr{height:8px;background:#8fa3b5}
+#rw{flex:1;min-height:0;width:100%;display:flex;gap:4px;padding:4px 4px 0}
+.tl{flex:1;position:relative;overflow:hidden;border-radius:16px 16px 0 0;box-shadow:0 4px 14px #0004}
+#t1{background:linear-gradient(#8ecdf0,#e3f3fb)}#t2{background:linear-gradient(#082c4f,#0b3d6b 55%,#1b6fa8)}
+#nur,#sur{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:bottom}
+#cb{z-index:4;width:100%;padding:10px 0 calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px;background:#0b3d6b}
+button,.b{font:inherit;border:0;border-radius:12px;padding:12px 22px;background:var(--p);color:#fff;min-height:46px;text-decoration:none;display:inline-block;text-align:center}
+#go{background:#fff;color:var(--p);font-weight:700;min-width:60%;box-shadow:0 4px 14px #0004}#ci{background:#0b3d6bcc}.g{background:#e3ebf3;color:var(--p)}.d{background:#c0392b}
+header{position:sticky;top:0;z-index:5;background:var(--p);color:#fff;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px}header h1{flex:1;font-size:18px;margin:0}header button{padding:6px 12px;min-height:36px;background:#ffffff26}
+main{padding:12px 12px calc(90px + env(safe-area-inset-bottom));max-width:640px;margin:auto}
+.q,.card{background:#fff;border-radius:12px;padding:12px;margin:0 0 10px;box-shadow:0 1px 3px #0002}.q>label,.q>b{display:block;font-weight:600;margin-bottom:6px}
+input:not([type=checkbox]),select{width:100%;font:inherit;padding:11px;border:1px solid #b9c6d3;border-radius:8px;background:#fff;min-height:46px}input[readonly]{background:#eef3f8}
+.q.err input,.q.err select{border-color:#c0392b}.em{color:#c0392b;font-size:14px;margin-top:4px}
+.ck{display:flex;gap:10px;align-items:center;padding:8px 0}.ck input{width:22px;height:22px}
+fieldset{border:2px solid #cfe0ee;border-radius:12px;margin:0 0 10px;padding:8px 8px 0}legend{font-weight:700;padding:0 6px}
+.nt{background:#fff8e1}.th{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.th img{height:70px;border-radius:6px}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;box-shadow:0 -2px 8px #0003}#bar button{flex:1}
+.r{display:flex;justify-content:space-between;align-items:center;gap:8px}.r small{color:#59687a}
+.netpill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:1px solid rgba(255,255,255,.4);border-radius:99px;font:600 12px system-ui,sans-serif;color:#fff;background:rgba(8,29,51,.65);white-space:nowrap}.netpill i{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.28)}.netpill.off{color:#facc15;border-color:rgba(250,204,21,.65)}.netpill.off i{background:#facc15;box-shadow:0 0 0 3px rgba(250,204,21,.28)}#cv .netpill{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:5}#up{position:fixed;z-index:50;left:12px;right:12px;top:calc(8px + env(safe-area-inset-top));max-width:616px;margin:auto;background:#fff;color:#16202b;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 6px 22px #0006;border-left:5px solid var(--a)}
+#up b{display:block}#up small{color:#59687a}#up .rg{position:relative;width:44px;height:44px;flex:none}#up svg{width:44px;height:44px;transform:rotate(-90deg)}#up circle{fill:none;stroke-width:5}#up .bg{stroke:#dbe6f0}#up .fg{stroke:var(--a);stroke-linecap:round;transition:stroke-dashoffset .3s}#up .pc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 11px system-ui}
+#up .sp svg{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(270deg)}}#up .bt{display:flex;gap:8px;margin-left:auto}#up .bt button{padding:8px 14px;min-height:38px}
+#ud{position:fixed;z-index:50;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));background:#16a34a;color:#fff;padding:10px 18px;border-radius:99px;font-weight:600;box-shadow:0 4px 14px #0004}</style></head><body>
+<div id="cv"><span class="netpill" role="status" aria-live="polite"><i></i><span>Online</span></span><div class="t"><img class="l" src="icons/icon-192.png" alt=""><h1>NCD Patient Record</h1><p>NHM Odisha · Diabetes &amp; Hypertension</p></div>
+<div id="hb"><img id="hos" src="cover-hospital.webp" alt=""><div id="gr"></div></div>
+<div id="rw"><div class="tl" id="t1"><img id="nur" src="cover-nurses.webp" alt=""></div><div class="tl" id="t2"><img id="sur" src="cover-surgery.webp" alt=""></div></div>
+<div id="cb"><button id="go">Start ▸</button><button id="ci" hidden>📲 Install app</button></div></div>
+<header><button id="lg">ଓଡ଼ିଆ</button><h1 id="ht">NCD Patient Record</h1><span class="netpill" role="status" aria-live="polite"><i></i><span>Online</span></span><button id="hm" hidden>⌂</button></header>
+<main id="hv"><button id="nw" style="width:100%">＋ New patient record</button><div style="display:flex;gap:8px;margin:10px 0"><button class="g" id="xc" style="flex:1">⬇ CSV</button><button class="g" id="xj" style="flex:1">⬇ JSON</button></div><div id="ls"></div></main>
+<main id="fv" hidden><div id="fm"></div></main>
+<div id="bar" hidden><button class="g" id="cn">Cancel</button><button id="sv">Save record</button></div>
+<div id="up" hidden></div><div id="ud" hidden>✔ Updated to the latest version</div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let F,C,vals={},lang='en',cur=null,regs=[],T=[];
+const iso=d=>d.toISOString().slice(0,10),fns={regex:(a,p)=>new RegExp(p).test(a??''),concat:(...a)=>a.join(''),today:()=>iso(new Date(Date.now()-new Date().getTimezoneOffset()*6e4)),now:()=>new Date().toTimeString().slice(0,8),ddt:d=>d?Date.parse(d)/864e5:NaN,date:n=>isNaN(n)?'':iso(new Date(n*864e5))};
+const V=n=>vals[n]??'';
+const cx=e=>{try{const j=e.split(/('[^']*')/).map((p,i)=>i%2?p:p.replace(/\$\{(\w+)\}/g,'V("$1")').replace(/decimal-date-time/g,'ddt').replace(/\band\b/g,'&&').replace(/\bor\b/g,'||').replace(/!=/g,'\u0001').replace(/(?<![<>=!])=(?!=)/g,'==').replace(/\u0001/g,'!=').replace(/(^|[\s(,])\.(?=[\s,)])/g,(m,q)=>q+'$')).join('');return new Function('V','f','$','with(f){return '+j+'}')}catch(x){return()=>''}};
+const ev=(c,x)=>{try{return c(V,fns,x)}catch(e){return ''}};
+const L=f=>(lang==='or'&&f.o)||f.l||'',fmt=(s,raw)=>String(s||'').replace(/\$\{(\w+)\}/g,(m,n)=>esc(V(n))).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>').replace(/\n/g,'<br>');
+function tree(){const root=[],st=[root];for(const f of F){const t=f.t;if(t==='begin_group'||t==='begin_repeat'){f.k=[];st.at(-1).push(f);st.push(f.k)}else if(t==='end_group'||t==='end_repeat')st.pop();else st.at(-1).push(f)}return root}
+function opts(f){const l=C[f.t.split(' ')[1]]||[];const m=/(\w+)=\$\{(\w+)\}/.exec(f.cf||'');if(!m)return l;const v=V(m[2]);return l.filter(o=>o[m[1]]===v)}
+function img(file){return new Promise(r=>{const i=new Image();i.onload=()=>{const s=Math.min(1,1024/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.7))};i.src=URL.createObjectURL(file)})}
+function build(p,nodes,sc,par){for(const f of nodes){const t=f.t,d=document.createElement('div');let reg={f,el:d,par,sc};
+ if(t==='begin_group'){d.innerHTML='<fieldset><legend>'+(L(f)||'')+'</legend></fieldset>';p.append(d);regs.push(reg);build(d.firstChild,f.k,sc,reg);continue}
+ if(t==='begin_repeat'){d.className='q';d.innerHTML='<b>'+esc(L(f))+'</b><div class="rp"></div><button class="g" type="button">＋ Add</button>';p.append(d);regs.push(reg);const rp=d.querySelector('.rp');const add=o=>{const w=document.createElement('div');w.className='card';rp.append(w);build(w,f.k,o,reg);const x=document.createElement('button');x.className='d';x.textContent='✕ Remove';x.onclick=()=>{sc[f.n].splice(sc[f.n].indexOf(o),1);w.remove()};w.append(x)};sc[f.n]=sc[f.n]||[];sc[f.n].forEach(add);d.querySelector('button').onclick=()=>{const o={};sc[f.n].push(o);add(o)};continue}
+ if(t==='calculate'){regs.push(reg);continue}
+ d.className='q'+(t==='note'?' nt':'');const id='f'+Math.random().toString(36).slice(2);let h='';
+ if(t==='note')h='<div class="n"></div>';
+ else{h='<label for="'+id+'">'+esc(L(f))+'</label>';
+  if(f.ap==='url')h='<a class="b" target="_blank" rel="noopener">'+esc(L(f))+'</a>';
+  else if(t==='image')h+='<div class="th"></div><input type="file" accept="image/*" id="'+id+'">';
+  else if(t==='select_multiple')h+='<div class="sm"></div>';
+  else if(t.startsWith('select_one')&&f.ap==='autocomplete')h+='<input id="'+id+'" list="'+id+'l" autocomplete="off"><datalist id="'+id+'l"></datalist>';
+  else if(t.startsWith('select_one'))h+='<select id="'+id+'"></select>';
+  else{const ty={integer:'number',decimal:'number',date:'date',time:'time'}[t]||'text';h+='<input id="'+id+'" type="'+ty+'"'+(t==='integer'?' inputmode="numeric" step="1"':t==='decimal'?' step="any" inputmode="decimal"':/\[6-9\]/.test(f.con||'')?' inputmode="tel"':'')+(f.ro?' readonly':'')+'>'}
+  h+='<div class="em" hidden></div>'}
+ d.innerHTML=h;p.append(d);regs.push(reg);const inp=d.querySelector('input,select'),set=v=>{sc[f.n]=v;if(sc===vals)refresh();else chk(reg)};
+ if(t==='image'){const th=d.querySelector('.th'),sh=()=>{th.innerHTML=sc[f.n]?'<img src="'+sc[f.n]+'">':''};sh();inp.onchange=async()=>{if(inp.files[0]){sc[f.n]=await img(inp.files[0]);sh()}}}
+ else if(t==='select_multiple'){reg.fill=()=>{const b=d.querySelector('.sm'),cur=sc[f.n]||[];b.innerHTML='';for(const o of opts(f)){const l=document.createElement('label');l.className='ck';l.innerHTML='<input type="checkbox"><span></span>';l.firstChild.checked=cur.includes(o.n);l.lastChild.textContent=(lang==='or'&&o.o)||o.l;l.firstChild.onchange=()=>{const a=new Set(sc[f.n]||[]);l.firstChild.checked?a.add(o.n):a.delete(o.n);set([...a])};b.append(l)}};reg.fill()}
+ else if(t.startsWith('select_one')){const dl=d.querySelector('datalist');reg.fill=()=>{const o=opts(f);if(f.cf&&sc[f.n]&&!o.some(x=>x.n===sc[f.n]))sc[f.n]='';const key=o.length+'|'+o[0]?.n+'|'+lang;if(reg.key===key)return;reg.key=key;const lab=x=>(lang==='or'&&x.o)||x.l;if(dl){dl.innerHTML=o.map(x=>'<option value="'+esc(lab(x))+'">').join('');inp.value=(o.find(x=>x.n===sc[f.n])||{}).l||''}else{inp.innerHTML='<option value="">—</option>'+o.map(x=>'<option value="'+esc(x.n)+'">'+esc(lab(x))+'</option>').join('');inp.value=sc[f.n]||''}};reg.fill();
+  inp.onchange=()=>{let v=inp.value;if(dl){const x=opts(f).find(x=>x.l===v||x.o===v);v=x?x.n:'';if(!x)inp.value=''}set(v)};}
+ else if(inp){reg.inp=inp;inp.value=sc[f.n]??'';inp.oninput=()=>set(['integer','decimal'].includes(t)&&inp.value!==''?+inp.value:inp.value)}}}
+function chk(r){const f=r.f,v=r.sc[f.n],e=r.el.querySelector('.em');if(!e||!f.con)return true;const bad=v!==undefined&&v!==''&&!ev(f.C,v);r.el.classList.toggle('err',bad);e.hidden=!bad;e.textContent=f.cm||'Invalid value';return !bad}
+function refresh(){for(let p=0;p<2;p++)for(const r of regs){const f=r.f;if(!f.K)continue;if(f.t==='calculate'||f.ap==='url'){const o=r.par?r.par.ok:1;vals[f.n]=ev(f.K)}else if(r.sc===vals&&(vals[f.n]===undefined||vals[f.n]==='')&&r.ok!==false)vals[f.n]=ev(f.K)}
+ for(const r of regs){const f=r.f,ok=(r.par?r.par.ok:true)&&(f.R?!!ev(f.R):true);r.ok=ok;r.el.hidden=!ok;if(!ok)continue;
+  if(f.t==='note')r.el.querySelector('.n').innerHTML=fmt(L(f));
+  if(f.ap==='url'){const a=r.el.querySelector('a');a.href=vals[f.n]||'#';a.style.opacity=vals[f.n]?1:.5}
+  if(r.fill&&r.sc===vals)r.fill();
+  if(r.inp&&f.calc&&f.t!=='calculate'&&r.inp.value!==String(vals[f.n]??''))r.inp.value=vals[f.n]??'';
+  if(r.sc===vals)chk(r)}}
+function out(){const o={};for(const r of regs){const f=r.f;if(r.sc!==vals||r.ok===false||f.t==='note'||f.t==='begin_group')continue;const v=vals[f.n];if(v!==undefined&&v!==''&&!(Array.isArray(v)&&!v.length))o[f.n]=v}return o}
+function show(w){$('#cv').hidden=true;$('#hv').hidden=w!=='h';$('#fv').hidden=w!=='f';$('#bar').hidden=w!=='f';$('#hm').hidden=w==='h'}
+function form(v){vals=v||{};regs=[];const m=$('#fm');m.innerHTML='';build(m,T,vals,null);refresh()}
+const db=new Promise((res,rej)=>{const q=indexedDB.open('ncd',1);q.onupgradeneeded=()=>q.result.createObjectStore('r',{keyPath:'id'});q.onsuccess=()=>res(q.result);q.onerror=rej});
+const tx=async(m,f)=>{const d=await db;return new Promise((res,rej)=>{const t=d.transaction('r',m),r=f(t.objectStore('r'));t.oncomplete=()=>res(r.result);t.onerror=rej})};
+async function list(){const a=(await tx('readonly',s=>s.getAll())).sort((x,y)=>y.ts-x.ts);$('#ls').innerHTML=a.length?'':'<p style="text-align:center;color:#59687a">No records yet</p>';for(const r of a){const d=document.createElement('div');d.className='card r';d.innerHTML='<div><b></b><br><small></small></div><div><button class="g">Edit</button> <button class="d">✕</button></div>';d.querySelector('b').textContent=r.v.PATIENT_Name||'(no name)';d.querySelector('small').textContent=[r.v.Age&&r.v.Age+'y',r.v.Condition,new Date(r.ts).toLocaleString()].filter(Boolean).join(' · ');const[e,x]=d.querySelectorAll('button');e.onclick=()=>{cur=r.id;form(r.v);show('f')};x.onclick=async()=>{if(confirm('Delete this record?')){await tx('readwrite',s=>s.delete(r.id));list()}};$('#ls').append(d)}return a}
+function dl(n,t,b){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b],{type:t}));a.download=n;a.click()}
+$('#nw').onclick=()=>{cur=null;form({});show('f')};$('#hm').onclick=()=>{show('h');list()};$('#cn').onclick=$('#hm').onclick;
+$('#sv').onclick=async()=>{refresh();const bad=regs.filter(r=>r.sc===vals&&r.ok!==false&&r.f.con&&!chk(r));if(bad.length){bad[0].el.scrollIntoView({block:'center'});return}await tx('readwrite',s=>s.put({id:cur||Date.now().toString(36),ts:Date.now(),v:out()}));show('h');list()};
+$('#lg').onclick=()=>{lang=lang==='en'?'or':'en';$('#lg').textContent=lang==='en'?'ଓଡ଼ିଆ':'English';if(!$('#fv').hidden){const v=out();form(v)}};
+$('#xj').onclick=async()=>dl('ncd_records.json','application/json',JSON.stringify(await tx('readonly',s=>s.getAll())));
+$('#xc').onclick=async()=>{const a=await tx('readonly',s=>s.getAll()),cols=F.filter(f=>!['note','calculate','begin_group','end_group','begin_repeat','end_repeat','image'].includes(f.t)&&f.ap!=='url').map(f=>f.n),rp=F.filter(f=>f.t==='begin_repeat').map(f=>f.n),q=x=>'"'+String(Array.isArray(x)?x.join(' '):x??'').replace(/"/g,'""')+'"';dl('ncd_records.csv','text/csv;charset=utf-8','\ufeff'+[['id','saved',...cols,...rp.map(n=>n+'_count')].join(',')].concat(a.map(r=>[r.id,new Date(r.ts).toISOString(),...cols.map(c=>q(r.v[c])),...rp.map(n=>(r.v[n]||[]).length)].join(','))).join('\n'))};
+function netUpd(){const on=navigator.onLine!==false;document.querySelectorAll('.netpill').forEach(p=>{p.classList.toggle('off',!on);p.lastElementChild.textContent=on?'Online':'Offline'})}
+addEventListener('online',netUpd);addEventListener('offline',netUpd);document.addEventListener('visibilitychange',()=>{if(!document.hidden)netUpd()});netUpd();
+// cover + install
+$('#go').onclick=()=>{try{if(!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)document.documentElement.requestFullscreen?.()}catch(e){}show('h');list()};
+let dip;const IK='ncd-installed',gI=()=>{try{return localStorage.getItem(IK)==='1'}catch(e){return false}},sI=v=>{try{v?localStorage.setItem(IK,'1'):localStorage.removeItem(IK)}catch(e){}};
+const inst=()=>{const r=navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;if(r)sI(1);return r||gI()};
+const showI=()=>{$('#ci').hidden=inst()};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;sI(0);showI()});addEventListener('appinstalled',()=>{dip=null;sI(1);showI()});
+$('#ci').onclick=async()=>{if(dip){dip.prompt();await dip.userChoice;dip=null;showI()}else alert(/iphone|ipad|ipod/i.test(navigator.userAgent)?'Tap Share ▸ Add to Home Screen':'Browser menu (⋮) ▸ Install app / Add to Home screen')};showI();
+// ---- app update flow ----
+const RG=(p,sp)=>'<div class="rg'+(sp?' sp':'')+'"><svg viewBox="0 0 44 44"><circle class="bg" cx="22" cy="22" r="18"/><circle class="fg" cx="22" cy="22" r="18" stroke-dasharray="113.1" stroke-dashoffset="'+(sp?85:113.1*(1-p/100))+'"/></svg>'+(sp?'':'<div class="pc">'+p+'%</div>')+'</div>';
+let swr,upd=false;const card=(k,p,w)=>{const u=$('#up');u.hidden=k==='x';if(k==='x')return;
+ if(k==='dl')u.innerHTML=RG(p)+'<div><b>Downloading update…</b><small>Keep the app open</small></div>';
+ if(k==='in')u.innerHTML=RG(0,1)+'<div><b>Installing update…</b><small>The app will restart</small></div>';
+ if(k==='rd'){u.innerHTML='<div><b>Update available</b><small>A new version is ready</small></div><div class="bt"><button class="g" id="ul">Later</button><button id="uu">Update</button></div>';$('#ul').onclick=()=>card('x');$('#uu').onclick=()=>{upd=true;card('in');w.postMessage({t:'skip'})}}};
+if('serviceWorker'in navigator){
+ const ctl=!!navigator.serviceWorker.controller,chk=async()=>{try{await swr.update();if(swr.waiting&&navigator.serviceWorker.controller&&!upd)card('rd',100,swr.waiting)}catch(e){}};
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{swr=r;
+  r.addEventListener('updatefound',()=>{const w=r.installing;if(!navigator.serviceWorker.controller)return;card('dl',0);w.addEventListener('statechange',()=>{if(w.state==='installed')card('rd',100,w)})});
+  if(r.waiting&&navigator.serviceWorker.controller)card('rd',100,r.waiting);
+  chk();setInterval(chk,18e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})});
+ navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.t==='progress'&&!$('#up').hidden&&$('#up .pc'))card('dl',e.data.p)});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(upd){try{sessionStorage.setItem('ncd-upd','1')}catch(e){}location.reload()}});
+ try{if(sessionStorage.getItem('ncd-upd')){sessionStorage.removeItem('ncd-upd');$('#ud').hidden=false;setTimeout(()=>$('#ud').hidden=true,4000)}}catch(e){}}
+fetch('form.json').then(r=>r.json()).then(j=>{F=j.survey;C=j.choices;for(const f of F){if(f.rel)f.R=cx(f.rel);if(f.con)f.C=cx(f.con);if(f.calc)f.K=cx(f.calc)}T=tree()});
+</script></body></html>
