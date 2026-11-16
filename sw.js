@@ -1,4 +1,4 @@
-const V='ncd-v6',A=['./','index.html','form.json','manifest.webmanifest','cover-nurses.webp','cover-surgery.webp','cover-hospital.webp','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png'];
+const V='ncd-v9',A=['./','index.html','form.json','manifest.webmanifest','cover-nurses.webp','cover-surgery.webp','cover-hospital.webp','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png'];
 const say=async m=>{for(const c of await self.clients.matchAll({includeUncontrolled:true}))c.postMessage(m)};
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(V);let n=0;say({t:'progress',p:0});for(const u of A){const r=await fetch(u,{cache:'reload'});if(!r.ok)throw new Error(u);await c.put(u,r);say({t:'progress',p:Math.round(++n/A.length*100)})}})())});
 self.addEventListener('message',e=>{if(e.data&&e.data.t==='skip')self.skipWaiting()});

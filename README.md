@@ -1,4 +1,4 @@
-# NCD Patient Record — PWA (Odisha NHM)
+# NCD OTG — PWA (Odisha NHM)
 Offline-first data-entry app generated from the XLSForm (`form.json`): cascading District/Facility/Block, relevance, constraints, treatment due dates, referral WhatsApp/SMS alerts, photo repeats, English/Odia toggle. Records are saved on the device (IndexedDB); export as CSV/JSON from the home screen.
 
 ## Deploy on GitHub Pages
