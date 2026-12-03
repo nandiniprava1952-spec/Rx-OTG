@@ -1,4 +1,4 @@
-const V='ncd-v15',A=['./','index.html','form.json','manifest.webmanifest','cover-nurses.webp','cover-surgery.webp','cover-hospital.webp','icons/icon-192.png'];
+const V='ncd-v16',A=['./','index.html','form.json','manifest.webmanifest','cover-nurses.webp','cover-surgery.webp','cover-hospital.webp','icons/icon-192.png','share-qr.js','lib/qrcode.js'];
 const aware=async()=>{const cs=await self.clients.matchAll({type:'window',includeUncontrolled:true});if(!cs.length)return false;let ok=false;await Promise.all(cs.map(c=>new Promise(r=>{const m=new MessageChannel();m.port1.onmessage=()=>{ok=true;r()};try{c.postMessage({t:'ping'},[m.port2])}catch(e){r()}setTimeout(r,700)})));return ok};
 const say=async m=>{for(const c of await self.clients.matchAll({includeUncontrolled:true}))c.postMessage(m)};
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(V);let n=0;say({t:'progress',p:0});await Promise.all(A.map(async u=>{const r=await fetch(u,{cache:'reload'});if(!r.ok)throw new Error(u);await c.put(u,r);say({t:'progress',p:Math.round(++n/A.length*100)})}));if(!(await aware()))self.skipWaiting()})())});

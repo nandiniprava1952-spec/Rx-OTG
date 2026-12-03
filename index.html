@@ -117,4 +117,4 @@ if('serviceWorker'in navigator){
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(upd){try{sessionStorage.setItem('ncd-upd','1')}catch(e){}location.reload()}});
  try{if(sessionStorage.getItem('ncd-upd')){sessionStorage.removeItem('ncd-upd');$('#ud').hidden=false;setTimeout(()=>$('#ud').hidden=true,4000)}}catch(e){}}
 fetch('form.json').then(r=>r.json()).then(j=>{F=j.survey;C=j.choices;for(const f of F){if(f.rel)f.R=cx(f.rel);if(f.con)f.C=cx(f.con);if(f.calc)f.K=cx(f.calc)}T=tree()});
-</script></body></html>
+</script><script src="share-qr.js" data-name="NCD OTG — Odisha NHM" data-accent="#0b3d6b" data-pos="bottom-right" data-bottom="78px" data-hide="#cv"></script></body></html>
